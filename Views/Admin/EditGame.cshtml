@@ -1,0 +1,48 @@
+﻿@model Game
+
+@{
+	ViewData["Title"] = "Edit Game";
+
+}
+
+<div class="container mt-5">
+	<h2>Edit Game</h2>
+
+	<form asp-action="EditGame" method="post">
+		<input type="hidden" asp-for="Id" />
+
+		<div class="mb-3">
+			<label asp-for="Name" class="form-label"></label>
+			<input asp-for="Name" class="form-control" />
+			<span asp-validation-for="Name" class="text-danger" style="font-size:1.3rem;"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Descripton" class="form-label"></label>
+			<textarea asp-for="Descripton" class="form-control"></textarea>
+			<span asp-validation-for="Descripton" class="text-danger" style="font-size:1.3rem;"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="ImgUrl" class="form-label"></label>
+			<input asp-for="ImgUrl" class="form-control" />
+			<span asp-validation-for="ImgUrl" class="text-danger" style="font-size:1.3rem;"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Price" class="form-label"></label>
+			<input asp-for="Price" class="form-control" />
+			<span asp-validation-for="Price" class="text-danger" style="font-size:1.3rem;"></span>
+		</div>
+
+		<button type="submit" class="btn btn-success">Save Changes</button>
+		<a href="@Url.Action("ShowAll","Store")" class="btn btn-secondary">Cancel</a>
+	</form>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
+

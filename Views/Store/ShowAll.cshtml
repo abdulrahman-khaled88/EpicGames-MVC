@@ -1,0 +1,45 @@
+﻿@model List<Game>
+
+
+<div class="container mt-5">
+	<div class="d-flex justify-content-end mb-3">
+		<a href="@Url.Action("NewGame", "Admin")" class="btn btn-primary">
+			<i class="bi bi-plus-circle"></i> Add New Game
+		</a>
+	</div>
+
+	<div class="row">
+		@foreach (var Game in Model)
+		{
+
+			<div class="col-md-4 mb-4">
+				<div class="card game-card">
+					<img src="@Game.ImgUrl" class="card-img-top" style="height:30rem" alt="Game Image">
+					<div class="card-body">
+						<h5 class="card-title">@Game.Name</h5>
+						<p class="card-text">@Game.Descripton</p>
+
+						<div class="d-flex justify-content-between align-items-center mb-2">
+							<span class="text-primary fs-2 text-dark fw-bold">@Game.Price $</span>
+							<button class="btn btn-primary add-to-cart">
+								<i class="bi bi-cart-fill"></i> Add to Cart
+							</button>
+						</div>
+
+						<!-- Edit and Delete icons -->
+						<div class="d-flex justify-content-end">
+							<a href="@Url.Action("EditGame", "Admin", new { id = Game.Id })" class="btn btn-md btn-secondary me-3" title="Edit">
+								<i class="bi bi-pencil-square"></i>
+							</a>
+							<a href="@Url.Action("DeleteGame", "Admin", new { id = Game.Id })" class="btn btn-md btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this game?');">
+								<i class="bi bi-trash"></i>
+							</a>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+
+</div>

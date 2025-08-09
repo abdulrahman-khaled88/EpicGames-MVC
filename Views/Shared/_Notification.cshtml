@@ -1,0 +1,22 @@
+﻿
+
+
+<script>
+    // Show toaster notifications if they exist in TempData
+    var updatedMessage = '@TempData["UpdatedMessage"]';
+    var deleteMessage = '@TempData["DeleteMessage"]';
+    var AddMessage = '@TempData["AddMessage"]'
+
+    if (updatedMessage) {
+        toastr.success(updatedMessage, 'Game Updated');
+    }
+
+    if (deleteMessage) {
+        toastr.error(deleteMessage, 'Game Deleted');
+    }
+
+        if (AddMessage) {
+        toastr.success(AddMessage, 'Game Added');
+    }
+</script>
+
